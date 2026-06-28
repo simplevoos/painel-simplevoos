@@ -5,70 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simple Voos — Central de Conteúdo</title>
 <style>
-  :root{
-    --navy:#163242; --navy2:#0f2531; --blue:#2E75B6; --blue-soft:#3d8bd4;
-    --ink:#1a2733; --muted:#6b7d8c; --line:#e3e9ee; --bg:#eef2f5;
-    --green:#1f9d6b; --green-bg:#e6f6ef; --amber:#c98a16; --amber-bg:#fdf3e0;
-    --red:#c0473b; --red-bg:#fbeceb; --slate:#56707f; --slate-bg:#eaf0f4;
-  }
+  :root{color-scheme:light;
+    --navy:#163242; --navy2:#0f2531; --blue:#2E75B6; --bg:#eef2f5; --ink:#1a2733; --muted:#6b7d8c; --line:#e3e9ee;
+    --green:#1f9d6b; --green-bg:#e6f6ef; --amber:#c98a16; --amber-bg:#fdf3e0; --red:#c0473b; --red-bg:#fbeceb; --slate:#56707f; --slate-bg:#eaf0f4;}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-  header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .brand .logo{font-weight:800;font-size:22px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-  .brand .logo .plane{color:var(--blue-soft);font-size:24px}
-  .brand small{display:block;color:#9fb4c2;font-weight:500;letter-spacing:3px;font-size:10px;text-transform:uppercase;margin-top:2px}
-  .head-right{display:flex;align-items:center;gap:16px}
+  header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .brand .logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px}
+  .brand .plane{color:#3d8bd4}
+  .brand small{display:block;color:#9fb4c2;font-weight:600;letter-spacing:3px;font-size:10px;text-transform:uppercase;margin-top:2px}
+  .head-right{display:flex;align-items:center;gap:14px}
   .live{display:flex;align-items:center;gap:7px;font-size:13px;color:#bcd0dd}
-  .dot{width:9px;height:9px;border-radius:50%;background:#6b7d8c;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
-  .dot.on{background:#3ad08a;box-shadow:0 0 0 3px rgba(58,208,138,.18)}
-  .dot.demo{background:var(--amber)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#6b7d8c}
+  .dot.on{background:#3ad08a} .dot.demo{background:var(--amber)}
   button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;font-weight:600}
   .btn-reload{background:rgba(255,255,255,.12);color:#fff;padding:9px 16px;font-size:13px}
   .btn-reload:hover{background:rgba(255,255,255,.22)}
-  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .tab{background:#fff;border:1px solid var(--line);color:var(--slate);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
-  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .tab .count{background:rgba(0,0,0,.07);border-radius:999px;padding:1px 8px;font-size:12px}
-  .tab.active .count{background:rgba(255,255,255,.18)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+  .filters{margin-bottom:8px}
+  .flabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip-btn{background:#fff;border:1px solid var(--line);color:var(--slate);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+  .chip-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip-btn .ct{background:rgba(0,0,0,.07);border-radius:999px;padding:1px 8px;font-size:11.5px}
+  .chip-btn.active .ct{background:rgba(255,255,255,.2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,40,60,.04)}
-  .card .thumb{height:150px;background:#dde6ec center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:#9fb1bd;font-size:13px}
-  .card .body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-  .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .thumb{position:relative;aspect-ratio:1/1;background:#dde6ec center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#9fb1bd;font-size:13px;cursor:pointer}
+  .thumb.empty{cursor:default}
+  .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,37,49,.0);transition:background .15s;color:#fff;font-size:13px;font-weight:700;opacity:0}
+  .thumb:hover .play{background:rgba(15,37,49,.32);opacity:1}
+  .badge-slides{position:absolute;top:10px;right:10px;background:rgba(15,37,49,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .body{padding:14px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
   .chip{background:var(--slate-bg);color:var(--slate);padding:2px 9px;border-radius:999px;font-weight:600}
   .chip.conta{background:#eaf1fb;color:var(--blue)}
-  .gancho{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink)}
-  .legenda{font-size:13.5px;color:#46586a;white-space:pre-wrap;max-height:120px;overflow:auto}
-  .badge{align-self:flex-start;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
-  .b-revisar{background:var(--amber-bg);color:var(--amber)}
-  .b-aprovado{background:var(--green-bg);color:var(--green)}
-  .b-afazer{background:var(--slate-bg);color:var(--slate)}
-  .b-reprovado{background:var(--red-bg);color:var(--red)}
+  .chip.fmt{background:#efe7fb;color:#6b46c1}
+  .gancho{font-weight:700;font-size:15px;line-height:1.3}
+  .legenda{font-size:13px;color:#46586a;white-space:pre-wrap;max-height:78px;overflow:auto}
+  .badge{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+  .b-revisar{background:var(--amber-bg);color:var(--amber)} .b-aprovado{background:var(--green-bg);color:var(--green)}
+  .b-afazer{background:var(--slate-bg);color:var(--slate)} .b-reprovado{background:var(--red-bg);color:var(--red)}
   .b-agendado,.b-publicado{background:#e9eefc;color:#3d52c2}
-  .actions{display:flex;gap:9px;margin-top:auto;padding-top:6px}
-  .btn-ap{background:var(--green);color:#fff;flex:1;padding:11px;font-size:14px}
-  .btn-ap:hover{filter:brightness(1.05)}
-  .btn-rp{background:#fff;color:var(--red);border:1px solid var(--red);padding:11px 14px;font-size:14px}
-  .btn-rp:hover{background:var(--red-bg)}
-  .btn-ghost{background:var(--slate-bg);color:var(--slate);padding:11px 14px;font-size:13px}
-  .empty{text-align:center;color:var(--muted);padding:70px 20px;font-size:15px}
-  .skeleton{background:linear-gradient(90deg,#eef2f5,#f6f9fb,#eef2f5);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:16px;height:300px}
+  .actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+  .btn-ap{background:var(--green);color:#fff;flex:1;padding:10px;font-size:14px}
+  .btn-rp{background:#fff;color:var(--red);border:1px solid var(--red);padding:10px 14px;font-size:14px}
+  .empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 20px;font-size:15px}
+  .skeleton{background:linear-gradient(90deg,#eef2f5,#f6f9fb,#eef2f5);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:16px;height:340px}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);transition:transform .35s;z-index:50}
+  .note{background:var(--amber-bg);color:#8a5e08;border:1px solid #f0dba8;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:8px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);transition:transform .35s;z-index:80}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .note{background:var(--amber-bg);color:#8a5e08;border:1px solid #f0dba8;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:18px}
-  .card.busy{opacity:.55;pointer-events:none}
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,20,28,.92);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:min(92vw,560px);max-height:78vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb-cap{color:#cdd9e2;font-size:14px;text-align:center;max-width:560px}
+  .lb-x{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.14);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .lb-prev{left:20px} .lb-next{right:20px}
+  .lb-count{color:#9fb4c2;font-size:13px;font-weight:600}
+  .lb-dots{display:flex;gap:7px}
+  .lb-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+  .lb-dot.on{background:#fff}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <div>
-      <div class="logo"><span class="plane">✈</span> Simple Voos</div>
-      <small>Central de Conteúdo</small>
-    </div>
+    <div class="logo"><span class="plane">✈</span> Simple Voos</div>
+    <small>Central de Conteúdo</small>
   </div>
   <div class="head-right">
     <div class="live"><span id="dot" class="dot"></span><span id="liveLabel">conectando…</span></div>
@@ -78,58 +84,56 @@
 
 <div class="wrap">
   <div id="note" class="note" style="display:none"></div>
-  <div class="tabs" id="tabs"></div>
+  <div class="filters">
+    <div class="flabel">Formato</div>
+    <div class="chips" id="fmtChips"></div>
+    <div class="flabel">Status</div>
+    <div class="chips" id="stChips"></div>
+  </div>
   <div class="grid" id="grid"></div>
+</div>
+
+<div class="lb" id="lb">
+  <button class="lb-x" onclick="closeLb()">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1)">‹</button>
+  <button class="lb-nav lb-next" onclick="lbStep(1)">›</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-count" id="lbCount"></div>
+  <div class="lb-dots" id="lbDots"></div>
+  <div class="lb-cap" id="lbCap"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== CONFIG (mesmo no Claude e no Render) ===== */
-// Lê os roteiros direto da planilha (precisa estar "qualquer pessoa com o link: leitor")
+/* ===== CONFIG ===== */
 const SHEET_ID = "112LpWVg_e-dunQqtDLT5vPJ8WJq3SE8cZjUE4JOa-uE";
 const SHEET_NAME = "Calendario";
 const GVIZ_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&sheet=" + SHEET_NAME;
-// Gravar aprovação (liga quando o webhook do n8n estiver ativo):
 const URL_APROVAR = "https://n8neditor.simplebrindes.store/webhook/painel-aprovar";
 
-/* ===== Estado ===== */
-let DATA = [];
-let FILTER = "Revisar";
-let DEMO = false;
-
-const ORDER = ["Revisar","A fazer","Aprovado","Agendado","Publicado","Reprovado"];
-
-const DEMO_DATA = [
-  {row_number:2, Data:"2026-07-07", Conta:"@simplevoos", Formato:"Carrossel", Pilar:"Autoridade", "Tema/Gancho":"5 sinais de que sua viagem internacional vai dar errado", Status:"Revisar",
-   Caption:"Pagar caro e não aproveitar é o pior cenário — e quase sempre começa por um desses 5 sinais. Salve pra não cair em nenhum. 💙", ImageURL:""},
-  {row_number:3, Data:"2026-07-08", Conta:"@simplevoos", Formato:"Reel", Pilar:"Desejo", "Tema/Gancho":"7 dias em Lisboa no ritmo certo", Status:"Revisar",
-   Caption:"Lisboa rende muito quando o roteiro é bem pensado — nada de correr. Salve esse aqui pra sua próxima viagem. ✈️", ImageURL:""},
-  {row_number:4, Data:"2026-07-09", Conta:"@gabrieldaspassagens", Formato:"Post", Pilar:"Conexão", "Tema/Gancho":"Por que larguei a venda de passagem avulsa", Status:"Revisar",
-   Caption:"Não é sobre voo barato. É sobre você chegar e só curtir. Comenta VIAGEM que eu te explico.", ImageURL:""},
-  {row_number:5, Data:"2026-07-10", Conta:"@simplevoos", Formato:"Carrossel", Pilar:"Autoridade", "Tema/Gancho":"O checklist de documentos pra Europa", Status:"Aprovado",
-   Caption:"O que mais barra gente no aeroporto não é falta de dinheiro — é documento deixado pra última hora.", ImageURL:""}
-];
+let DATA = [], FILTRO_FMT = "Todos", FILTRO_ST = "Todos", DEMO = false;
+let LB_IMGS = [], LB_I = 0;
 
 const $ = s => document.querySelector(s);
 const slug = s => (s||"").toString().toLowerCase().normalize("NFD").replace(/[^a-z]/g,"");
+const esc = s => (s==null?"":String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
-function badge(st){
-  const map={revisar:"b-revisar",aprovado:"b-aprovado",afazer:"b-afazer",reprovado:"b-reprovado",agendado:"b-agendado",publicado:"b-publicado"};
-  return map[slug(st)]||"b-afazer";
-}
+const DEMO_DATA = [
+  {row_number:2,Conta:"@simplevoos",Formato:"Carrossel",Pilar:"Autoridade","Tema/Gancho":"5 sinais de que sua viagem vai dar errado",Status:"Revisar",Caption:"Salve pra não cair em nenhum. 💙",imgs:["https://picsum.photos/600?1","https://picsum.photos/600?2","https://picsum.photos/600?3"]},
+  {row_number:3,Conta:"@simplevoos",Formato:"Reel",Pilar:"Desejo","Tema/Gancho":"7 dias em Lisboa no ritmo certo",Status:"Revisar",Caption:"Sem correria.",imgs:["https://picsum.photos/600?4"]}
+];
 
-function setLive(state){ // 'on' | 'demo' | 'off'
-  const dot=$("#dot"), lbl=$("#liveLabel");
-  dot.className="dot "+(state==="on"?"on":state==="demo"?"demo":"");
-  lbl.textContent = state==="on" ? "ao vivo" : state==="demo" ? "modo demonstração" : "sem conexão";
+function setLive(s){ $("#dot").className="dot "+(s==="on"?"on":s==="demo"?"demo":""); $("#liveLabel").textContent = s==="on"?"ao vivo":s==="demo"?"demonstração":"sem conexão"; }
+
+function parseImgs(raw){
+  return (raw||"").split(/[\n|;,]+/).map(s=>s.trim()).filter(s=>s.indexOf("http")===0);
 }
 
 async function load(){
   $("#grid").innerHTML = Array(3).fill('<div class="skeleton"></div>').join("");
   try{
-    const r = await fetch(GVIZ_URL, {cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    const r = await fetch(GVIZ_URL,{cache:"no-store"});
     const txt = await r.text();
     const m = txt.match(/setResponse\(([\s\S]*?)\);?\s*$/);
     if(!m) throw new Error("formato inesperado");
@@ -137,107 +141,100 @@ async function load(){
     if(!gj.table) throw new Error(gj.status||"sem tabela");
     const cols = gj.table.cols.map(c=>c.label||c.id||"");
     const ix = n => cols.indexOf(n);
-    const map = {Data:ix("Data"),Conta:ix("Conta"),Formato:ix("Formato"),Pilar:ix("Pilar"),"Tema/Gancho":ix("Tema/Gancho"),Status:ix("Status"),Caption:ix("Caption"),ImageURL:ix("ImageURL")};
+    const map = {Data:ix("Data"),Conta:ix("Conta"),Formato:ix("Formato"),Pilar:ix("Pilar"),"Tema/Gancho":ix("Tema/Gancho"),Status:ix("Status"),Caption:ix("Caption"),ImageURL:ix("ImageURL"),Slides:ix("Slides")};
     const cell = (row,i)=> (i>=0 && row.c[i]) ? (row.c[i].f!=null?row.c[i].f:(row.c[i].v!=null?row.c[i].v:"")) : "";
     DATA = gj.table.rows.map((row,k)=>{
-      const o = {row_number:k+2};
-      for(const key in map){ o[key] = cell(row, map[key]); }
-      o.Status = String(o.Status||"A fazer");
-      o.ImageURL = String(o.ImageURL||"");
+      const o={row_number:k+2}; for(const key in map){ o[key]=cell(row,map[key]); }
+      o.Status=String(o.Status||"A fazer");
+      o.imgs = parseImgs(String(o.Slides||"")); if(!o.imgs.length) o.imgs = parseImgs(String(o.ImageURL||""));
       return o;
-    }).filter(x=>x["Tema/Gancho"] || x.Caption);
+    }).filter(x=>x["Tema/Gancho"]||x.Caption);
     DEMO=false; setLive("on"); $("#note").style.display="none";
   }catch(e){
-    setLive("demo");
-    $("#tabs").innerHTML="";
-    $("#note").style.display="none";
-    $("#grid").style.display="block";
-    $("#grid").innerHTML='<div style="text-align:center;padding:60px 24px;color:#46586a"><div style="font-size:42px">🖥️</div><div style="font:700 19px sans-serif;margin:12px 0;color:#1a2733">Abra este painel no seu navegador</div><div style="max-width:540px;margin:0 auto;font-size:14.5px;line-height:1.6">A prévia dentro do Claude não carrega imagens nem dados externos (é uma sandbox), por isso aparece vazia aqui.<br><br>Abra o arquivo <b>painel_simplevoos.html</b> no Chrome ou Edge — lá as 17 artes aparecem ao vivo, lendo sua planilha.</div></div>';
-    return;
+    DATA = DEMO_DATA; DEMO=true; setLive("demo");
+    $("#note").style.display="block";
+    $("#note").innerHTML = "🖥️ <b>Prévia limitada</b> — abra <b>painel-simplevoos.onrender.com</b> no navegador pra ver ao vivo. ("+e.message+")";
   }
   render();
 }
 
-function normalize(r){
-  const o = Object.assign({}, r);
-  o.Status = o.Status || "A fazer";
-  return o;
-}
-
 function render(){
-  // tabs
-  const counts={};
-  ORDER.forEach(s=>counts[s]=0);
-  DATA.forEach(r=>{ const s=ORDER.find(o=>slug(o)===slug(r.Status))||"A fazer"; counts[s]=(counts[s]||0)+1; });
-  $("#tabs").innerHTML = ORDER.filter(s=>counts[s]>0 || s==="Revisar").map(s=>
-    `<button class="tab ${FILTER===s?'active':''}" onclick="setFilter('${s}')">${s}<span class="count">${counts[s]||0}</span></button>`
-  ).join("");
-
-  const list = DATA.filter(r=>slug(r.Status)===slug(FILTER));
-  const grid=$("#grid");
-  if(!list.length){ grid.innerHTML = `<div class="empty">Nenhum item em “${FILTER}”.</div>`; return; }
-  grid.innerHTML = list.map(card).join("");
+  // Formato chips
+  const fmts = {}; DATA.forEach(r=>{ const f=(r.Formato||"—").trim()||"—"; fmts[f]=(fmts[f]||0)+1; });
+  const fmtKeys = ["Todos"].concat(Object.keys(fmts).sort());
+  $("#fmtChips").innerHTML = fmtKeys.map(f=>{
+    const n = f==="Todos"? DATA.length : fmts[f];
+    return `<button class="chip-btn ${FILTRO_FMT===f?'active':''}" onclick="setFmt('${f.replace(/'/g,"\\'")}')">${esc(f)}<span class="ct">${n}</span></button>`;
+  }).join("");
+  // Status chips
+  const base = DATA.filter(r=>FILTRO_FMT==="Todos"||(r.Formato||"—").trim()===FILTRO_FMT);
+  const sts = {}; base.forEach(r=>{ const s=r.Status||"A fazer"; sts[s]=(sts[s]||0)+1; });
+  const stKeys = ["Todos"].concat(Object.keys(sts));
+  $("#stChips").innerHTML = stKeys.map(s=>{
+    const n = s==="Todos"? base.length : sts[s];
+    return `<button class="chip-btn ${FILTRO_ST===s?'active':''}" onclick="setSt('${s.replace(/'/g,"\\'")}')">${esc(s)}<span class="ct">${n}</span></button>`;
+  }).join("");
+  // List
+  let list = base.filter(r=>FILTRO_ST==="Todos"||r.Status===FILTRO_ST);
+  list.sort((a,b)=>(b.imgs.length?1:0)-(a.imgs.length?1:0));
+  const g=$("#grid");
+  if(!list.length){ g.innerHTML=`<div class="empty-state">Nada em “${esc(FILTRO_FMT)} · ${esc(FILTRO_ST)}”.</div>`; return; }
+  g.innerHTML = list.map((x,i)=>card(x,i)).join("");
+  window.__LIST = list;
 }
 
-function card(r){
-  const img = (r.ImageURL||"").trim();
-  const thumb = img
-    ? `<div class="thumb" style="background-image:url('${img}')"></div>`
-    : `<div class="thumb">sem arte ainda — gerada após aprovar</div>`;
-  const tema = r["Tema/Gancho"] || r.Tema || "(sem tema)";
-  const canShow = slug(r.Status)==="revisar";
-  const actions = canShow
-    ? `<div class="actions">
-         <button class="btn-ap" onclick="aprovar(${r.row_number},'Aprovado',this)">✓ Aprovar</button>
-         <button class="btn-rp" onclick="aprovar(${r.row_number},'Reprovado',this)">Reprovar</button>
+function badge(s){ const k=slug(s); const c=k.includes("aprov")?"b-aprovado":k.includes("revis")?"b-revisar":k.includes("reprov")?"b-reprovado":k.includes("agend")||k.includes("public")?"b-agendado":"b-afazer"; return `<span class="badge ${c}">${esc(s)}</span>`; }
+
+function card(x,i){
+  const has = x.imgs.length>0;
+  const thumb = has
+    ? `<div class="thumb" style="background-image:url('${x.imgs[0]}')" onclick="openLb(${i})">
+         ${x.imgs.length>1?`<span class="badge-slides">▢ ${x.imgs.length} slides</span>`:''}
+         <div class="play">🔍 ${x.imgs.length>1?'ver carrossel':'ampliar'}</div>
        </div>`
-    : (slug(r.Status)==="aprovado"
-        ? `<div class="actions"><button class="btn-ghost" onclick="aprovar(${r.row_number},'Revisar',this)">↩ Voltar p/ revisão</button></div>`
-        : ``);
-  return `<div class="card" data-row="${r.row_number}">
+    : `<div class="thumb empty">sem arte ainda — gerada após aprovar</div>`;
+  const canAp = slug(x.Status)==="revisar";
+  const actions = canAp
+    ? `<div class="actions"><button class="btn-ap" onclick="aprovar(${x.row_number},'Aprovado',this)">✓ Aprovar</button><button class="btn-rp" onclick="aprovar(${x.row_number},'Reprovado',this)">Reprovar</button></div>`
+    : (slug(x.Status)==="aprovado"?`<div class="actions"><button class="btn-rp" style="flex:1;color:var(--slate);border-color:var(--line)" onclick="aprovar(${x.row_number},'Revisar',this)">↩ Voltar p/ revisão</button></div>`:``);
+  return `<div class="card">
     ${thumb}
     <div class="body">
-      <div class="meta">
-        <span class="chip conta">${r.Conta||"—"}</span>
-        <span class="chip">${r.Formato||"—"}</span>
-        ${r.Pilar?`<span class="chip">${r.Pilar}</span>`:""}
-        <span style="margin-left:auto">${r.Data||""}</span>
-      </div>
-      <div class="gancho">${esc(tema)}</div>
-      <div class="legenda">${esc(r.Caption||"")}</div>
-      <span class="badge ${badge(r.Status)}">${r.Status}</span>
+      <div class="meta"><span class="chip conta">${esc(x.Conta)}</span><span class="chip fmt">${esc(x.Formato||'—')}</span>${x.Pilar?`<span class="chip">${esc(x.Pilar)}</span>`:''}<span style="margin-left:auto">${esc(x.Data||'')}</span></div>
+      <div class="gancho">${esc(x["Tema/Gancho"]||'(sem tema)')}</div>
+      <div class="legenda">${esc(x.Caption||'')}</div>
+      ${badge(x.Status)}
       ${actions}
     </div>
   </div>`;
 }
 
-function esc(s){return (s||"").toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function setFmt(f){ FILTRO_FMT=f; FILTRO_ST="Todos"; render(); }
+function setSt(s){ FILTRO_ST=s; render(); }
 
-function setFilter(s){ FILTER=s; render(); }
-
-async function aprovar(row, status, btn){
-  const cardEl = btn.closest(".card");
-  cardEl.classList.add("busy");
-  // atualiza local na hora
-  const item = DATA.find(r=>String(r.row_number)===String(row));
-  const prev = item ? item.Status : null;
-  if(item) item.Status = status;
-  if(!DEMO){
-    try{
-      const r = await fetch(URL_APROVAR,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({row_number:row,Status:status})});
-      if(!r.ok) throw new Error("HTTP "+r.status);
-    }catch(e){
-      toast("✓ Aprovado aqui — publicação automática entra quando o webhook do n8n estiver ligado");
-    }
-  }
-  toast(status==="Aprovado"?"✓ Aprovado! Imagem entra na fila.":status==="Reprovado"?"Reprovado.":"Voltou pra revisão.");
-  render();
+/* Lightbox */
+function openLb(i){ const x=window.__LIST[i]; if(!x||!x.imgs.length)return; LB_IMGS=x.imgs; LB_I=0; $("#lbCap").textContent=x["Tema/Gancho"]||""; showLb(); $("#lb").classList.add("open"); }
+function showLb(){
+  $("#lbImg").src = LB_IMGS[LB_I];
+  const multi = LB_IMGS.length>1;
+  $("#lbCount").textContent = multi? (LB_I+1)+" / "+LB_IMGS.length : "";
+  $(".lb-prev").style.display = multi?"flex":"none";
+  $(".lb-next").style.display = multi?"flex":"none";
+  $("#lbDots").innerHTML = multi? LB_IMGS.map((_,k)=>`<span class="lb-dot ${k===LB_I?'on':''}"></span>`).join("") : "";
 }
+function lbStep(d){ LB_I=(LB_I+d+LB_IMGS.length)%LB_IMGS.length; showLb(); }
+function closeLb(){ $("#lb").classList.remove("open"); }
+$("#lb").addEventListener("click",e=>{ if(e.target.id==="lb") closeLb(); });
+document.addEventListener("keydown",e=>{ if(!$("#lb").classList.contains("open"))return; if(e.key==="Escape")closeLb(); if(e.key==="ArrowRight"&&LB_IMGS.length>1)lbStep(1); if(e.key==="ArrowLeft"&&LB_IMGS.length>1)lbStep(-1); });
 
 let toastT;
-function toast(msg){
-  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
-  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600);
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
+
+async function aprovar(row,status,btn){
+  const item=DATA.find(r=>String(r.row_number)===String(row)); if(item)item.Status=status;
+  try{ if(!DEMO) await fetch(URL_APROVAR,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({row_number:row,Status:status})}); }catch(e){}
+  toast(status==="Aprovado"?"✓ Aprovado":status==="Reprovado"?"Reprovado":"Voltou p/ revisão");
+  render();
 }
 
 load();
