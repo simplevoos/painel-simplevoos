@@ -24,6 +24,7 @@
 .resp{border-radius:6px;padding:3px 8px;font-weight:700;}
 .anna{background:#fde7ef;color:#b3245e;}
 .gab{background:#e4f0ff;color:#1857b8;}
+.sthumb{flex:0 0 70px;width:70px;height:124px;border-radius:8px;object-fit:cover;background:#d3deea;cursor:pointer;border:1px solid #e6edf3}
 .hidden{display:none;}
 </style>
 <script>
@@ -32,6 +33,7 @@ const THEMECOLORS={'Inspiração — Destino da semana':'#2e7d9a','Dica prática
 let FRESP='todos';
 const root=document.getElementById('cal-root');
 function render(){
+  STORIES.forEach((s,i)=>s._i=i);
   const days={};
   STORIES.forEach(s=>{(days[s.Data]=days[s.Data]||[]).push(s);});
   const dias=Object.keys(days).sort();
@@ -47,11 +49,15 @@ function render(){
     html+='<div class="daycard"><div class="dayhead"><span class="daydate">'+fmt(d)+'</span><span class="dayweek">'+wk+'</span><span class="theme" style="background:'+(THEMECOLORS[tema]||'#0d2230')+'">'+tema+'</span></div>';
     list.forEach(s=>{
       const isAnna=s.Responsavel.indexOf('Anna')===0;
+      const kw=(s.BuscaFoto||'travel').split(' ').slice(0,2).join(',');
+      const t=[...(s.Gancho||'')].filter(c=>c.codePointAt(0)<8592).join('').trim();
+      const art='https://arte-render.onrender.com/art?format=story&title='+encodeURIComponent(t)+'&photo='+encodeURIComponent('https://loremflickr.com/1080/1920/'+kw+'?lock='+s._i);
       html+='<div class="story"><div class="slot">'+s.Slot+'</div><div class="scont">'+
         '<p class="gancho">'+esc(s.Gancho)+'</p><p class="roteiro">'+esc(s['Roteiro/Texto'])+'</p>'+
         '<div class="meta"><span class="tag">🔎 '+esc(s.BuscaFoto)+'</span><span class="tag">'+esc(s.CTA)+'</span>'+
-        '<span class="resp '+(isAnna?'anna':'gab')+'">'+(isAnna?'🎥 ':'🎨 ')+esc(s.Responsavel)+'</span></div>'+
-        '</div></div>';
+        '<span class="resp '+(isAnna?'anna':'gab')+'">'+(isAnna?'🎥 ':'🎨 ')+esc(s.Responsavel)+'</span></div></div>'+
+        '<img class="sthumb" loading="lazy" src="'+art+'" title="Abrir arte 9:16" onclick="window.open(this.src)">'+
+        '</div>';
     });
     html+='</div>';
   });
